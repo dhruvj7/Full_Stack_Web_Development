@@ -207,6 +207,7 @@ describe('blogs api', () => {
 
     const response = await api
       .put(`/api/blogs/${blogInDb.id}`)
+      .set('Authorization', `Bearer ${token}`)
       .send(updatedData)
       .expect(200)
       .expect('Content-Type', /application\/json/)
